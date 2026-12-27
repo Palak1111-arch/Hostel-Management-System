@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{% if student %}Edit{% else %}Add{% endif %} Student | HostelDesk{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">STUDENT RECORDS</p><h1>{% if student %}Edit student{% else %}Add student{% endif %}</h1><p class="muted">Enter the student's information below.</p></div>
+<div class="panel form-panel"><form method="post" class="data-form">
+  <div class="field"><label>Full name *</label><input name="name" required value="{{ student.name if student else '' }}" placeholder="Student full name"></div>
+  <div class="field"><label>Email</label><input type="email" name="email" value="{{ student.email if student else '' }}" placeholder="student@example.com"></div>
+  <div class="field"><label>Phone</label><input name="phone" value="{{ student.phone if student else '' }}" placeholder="Phone number"></div>
+  <div class="field"><label>Course / Branch</label><input name="course" value="{{ student.course if student else '' }}" placeholder="e.g. B.Tech CSE"></div>
+  <div class="field"><label>Room</label><select name="room_id"><option value="">Not assigned</option>{% for room in rooms %}<option value="{{ room.id }}" {% if student and student.room_id == room.id %}selected{% endif %}>Room {{ room.room_number }} (capacity {{ room.capacity }})</option>{% endfor %}</select></div>
+  <div class="field"><label>Total hostel fee (₹)</label><input type="number" min="0" step="0.01" name="total_fee" value="{{ student.total_fee if student else '0' }}"></div>
+  {% if student %}<p class="muted full-row">Amount already paid: ₹{{ "%.2f"|format(student.paid_fee) }}. Record new payments in Fee Management.</p>{% endif %}
+  <div class="form-actions full-row"><a class="btn secondary" href="{{ url_for('students') }}">Cancel</a><button class="btn primary" type="submit">Save student</button></div>
+</form></div>
+{% endblock %}

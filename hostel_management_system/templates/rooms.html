@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Rooms | HostelDesk{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">ROOM ALLOCATION</p><h1>Rooms</h1><p class="muted">Add rooms and monitor occupancy.</p></div>
+<div class="panel compact-panel"><h2>Add a room</h2><form method="post" class="inline-form"><div><label>Room number</label><input name="room_number" required placeholder="e.g. 105"></div><div><label>Bed capacity</label><input type="number" name="capacity" min="1" required placeholder="e.g. 2"></div><button class="btn primary">+ Add room</button></form></div>
+<div class="panel"><div class="panel-heading"><h2>Room directory</h2></div>
+{% if rooms %}<div class="table-wrap"><table><thead><tr><th>Room</th><th>Capacity</th><th>Occupied</th><th>Available</th><th>Action</th></tr></thead><tbody>
+{% for r in rooms %}<tr><td><b>Room {{ r.room_number }}</b></td><td>{{ r.capacity }}</td><td>{{ r.occupied }}</td><td><span class="status {% if r.capacity-r.occupied > 0 %}paid{% else %}pending{% endif %}">{{ r.capacity-r.occupied }}</span></td><td><form method="post" action="{{ url_for('delete_room', room_id=r.id) }}" onsubmit="return confirm('Delete this room?')"><button class="link-danger">Delete</button></form></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty">No rooms have been added.</div>{% endif %}
+</div>
+{% endblock %}

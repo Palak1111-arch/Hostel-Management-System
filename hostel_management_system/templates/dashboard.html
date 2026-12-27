@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | HostelDesk{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">OVERVIEW</p><h1>Dashboard</h1><p class="muted">Here's what's happening in your hostel today.</p></div></div>
+<div class="stats-grid">
+  <div class="stat-card"><div class="stat-icon blue">♙</div><p>Total students</p><h2>{{ total_students }}</h2><span class="muted">Registered residents</span></div>
+  <div class="stat-card"><div class="stat-icon purple">▤</div><p>Total rooms</p><h2>{{ total_rooms }}</h2><span class="muted">Available room records</span></div>
+  <div class="stat-card"><div class="stat-icon green">✓</div><p>Available beds</p><h2>{{ available_beds }}</h2><span class="muted">Based on room capacity</span></div>
+  <div class="stat-card"><div class="stat-icon orange">₹</div><p>Pending fees</p><h2>₹{{ "%.2f"|format(pending) }}</h2><span class="muted">Outstanding amount</span></div>
+</div>
+<div class="panel">
+  <div class="panel-heading"><div><h2>Recently added students</h2><p class="muted">Latest student records</p></div><a class="btn secondary" href="{{ url_for('students') }}">View all</a></div>
+  {% if recent %}
+  <div class="table-wrap"><table><thead><tr><th>Student</th><th>Course</th><th>Room</th><th>Fee status</th></tr></thead><tbody>
+  {% for s in recent %}<tr><td><b>{{ s.name }}</b><small>{{ s.email or 'No email provided' }}</small></td><td>{{ s.course or '—' }}</td><td>{{ s.room_number or 'Unassigned' }}</td><td>{% if s.paid_fee >= s.total_fee %}<span class="status paid">Paid</span>{% else %}<span class="status pending">Pending</span>{% endif %}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty">No students added yet. Add your first student from the Students section.</div>{% endif %}
+</div>
+{% endblock %}

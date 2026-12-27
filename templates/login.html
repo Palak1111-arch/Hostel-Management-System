@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Admin Login | HostelDesk{% endblock %}
+{% block public_content %}
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-logo">H</div>
+    <p class="eyebrow">HOSTEL MANAGEMENT SYSTEM</p>
+    <h1>Welcome back</h1><p class="muted">Sign in to manage your hostel.</p>
+    <form method="post">
+      <label>Username</label><input name="username" required placeholder="Enter username">
+      <label>Password</label><input type="password" name="password" required placeholder="Enter password">
+      <button class="btn primary full" type="submit">Sign in</button>
+    </form>
+    <p class="login-hint">Demo login: <b>admin</b> / <b>admin123</b></p>
+  </div>
+</div>
+{% endblock %}
