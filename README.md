@@ -35,11 +35,12 @@ A beginner-friendly hostel administration web application built with Python Flas
 
 7. Open `http://127.0.0.1:5000` in your browser.
 
-## Demo admin login
-- Username: `admin`
-- Password: `admin123`
+## Demo Admin Login
 
-Change the demo password and Flask secret key before using this beyond a local college demonstration. This starter project is intended for learning and local demonstration, not deployment with real student data.
+For local demonstration, configure the
+admin credentials using your local setup.
+
+Do not use default credentials in production.
 
 ## Database
 The SQLite database file `hostel.db` is created automatically the first time the app runs. It stores admin, room and student records.
